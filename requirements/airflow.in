@@ -1,0 +1,5 @@
+# Selected top-level versions; resolved locks are the installation snapshots.
+-c constraints/airflow-3.4.0-python3.12.txt
+apache-airflow==3.4.0
+apache-airflow-providers-databricks==7.23.0
+apache-airflow-providers-standard==1.21.0

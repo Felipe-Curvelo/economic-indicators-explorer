@@ -1,0 +1,5 @@
+# Selected top-level versions; resolved locks are the installation snapshots.
+fastapi==0.163.1
+uvicorn==0.54.0
+httpx==0.28.1
+pytest==9.2.0

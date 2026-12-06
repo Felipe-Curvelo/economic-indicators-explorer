@@ -1,0 +1,7 @@
+version: 2
+sources:
+  - name: fred_bronze
+    database: workspace
+    schema: economic_indicators_bronze
+    tables:
+      - name: fred_observation_fetches
