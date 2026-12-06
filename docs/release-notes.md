@@ -1,11 +1,31 @@
-# v0.1.0 — release candidate
+# v0.1.0 — Economic Indicators Explorer
 
-Status: local candidate; not a published release until repository/tag/release actions are explicitly completed.
+Initial code-only release of the tutor-assisted data engineering project.
 
-Includes bounded FRED acquisition, immutable Volume/Bronze capture ingestion, deterministic Silver current rows, Gold monthly metrics, validated SQLite publication, read-only FastAPI and a manual six-stage Airflow DAG. The offline demo contains invented observations and needs no external account.
+## Included
 
-Practical evidence accepted 2026-12-06: full connected run, deliberately failing dbt gate blocking publication, same-capture successful recovery and January–March 2025 backfill while retaining 72 historical serving rows. Forty earlier offline cases passed across acquisition, serving/API and orchestration; the release adds two demo-label cases. Record actual candidate test/clone results before changing this document to release status.
+- Bounded FRED acquisition with preserved request/response/manifest provenance.
+- Databricks Free Edition immutable Volume and Bronze capture ingestion.
+- dbt Silver current-state revision policy and Gold monthly analytical models.
+- Validated SQLite snapshot publication and read-only FastAPI endpoints.
+- Manual Airflow orchestration, blocked publication on failed quality tests, same-capture recovery and bounded backfill.
+- Account-free demo with nine invented observations explicitly labelled synthetic_demo.
+- Public setup, architecture, data contract, runbook, attribution and configuration templates.
 
-Limitations: single-publisher local Linux runtime, user OAuth renewal, Free Edition fair-use quotas, 24-month total serving window, no real datasets shipped, no recurring schedule, no public hosting, no production availability/latency SLA. Historical clock/JWT issue had an unconfirmed root cause; subsequent successful runs do not prove that cause or guarantee it cannot recur. API and Airflow are explicitly started/stopped by the operator.
+## Verified release evidence
 
-Before publication record the reviewed commit, selected license, repository owner/name/visibility and authorized tag/release. Final independent assessment remains pending and this release does not claim certification or independent mastery.
+- Reviewed implementation baseline: b7aeeda21cceeeb8c7577821ae3ca830586b069e.
+- Clean local clone: 42 offline tests passed with the existing pinned Python 3.12 application environment.
+- Saved nine-row synthetic demo, API status/history and OpenAPI source notice verified; real serving data unchanged.
+- Earlier real connected run, deliberate quality-test failure/recovery and three-month backfill accepted on 2026-12-06. Backfill retained 72 total current observations and preserved all 63 observations outside its window.
+- This final documentation commit records the observed evidence; implementation/tests are unchanged from the reviewed baseline. No new cloud run or fresh-machine installation is claimed.
+
+## Distribution and license
+
+MIT applies to original project work and invented fixtures. External datasets, trademarks and dependencies remain under their respective terms/licenses. No downloaded FRED responses, real serving databases, private study records, notebook outputs or account credentials are shipped. Producer/FRED attribution and terms are documented.
+
+## Limits and ownership
+
+Single-publisher local Linux/WSL runtime; user OAuth renewal; Free Edition fair-use quotas; at most 24 total serving months; no recurring schedule, public hosting or production availability/latency SLA. A historical Airflow JWT issue had an unconfirmed root cause; subsequent successful runs do not establish that cause or promise it cannot recur.
+
+Implementation is explicitly tutor-assisted. The final independent ownership assessment remains pending; this release does not claim certification or independent mastery.
