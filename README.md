@@ -2,7 +2,20 @@
 
 A small economic-data product built with Databricks Free Edition, dbt, Airflow and FastAPI. Three native monthly FRED series flow through Bronze/Silver/Gold into a validated local SQLite snapshot. API requests read that snapshot without querying Databricks.
 
-This is a tutor-assisted portfolio study project. Real cloud integration, quality-gated failure/recovery and bounded backfill were demonstrated. Repository release and final independent ownership assessment are separate milestones; no production availability claim is made.
+Real cloud integration, quality-gated failure/recovery and bounded backfill were demonstrated. Repository release and final independent ownership assessment are separate milestones; no production availability claim is made.
+
+## Streamlit dashboard
+
+Explore three indicators through metric cards, charts and reference-month filters. The default dashboard uses 72 real historical FRED observations covering January 2024–December 2025; it does not require a running local API. See the [dashboard guide](docs/streamlit-dashboard.md) for installation, data modes and hosting.
+
+From the repository root, after installing the separate dashboard environment:
+
+```bash
+source "$HOME/.venvs/economic-indicators-dashboard/bin/activate"
+python -m streamlit run dashboard/app.py
+```
+
+Open http://localhost:8501. The historical dataset is bundled; dashboard refresh does not acquire newer economic data.
 
 ## Quick demo: no accounts or cloud calls
 
@@ -30,7 +43,7 @@ Open http://localhost:8000/docs. The fixture contains nine invented observations
 - `GET /indicators/{series_id}/observations?start=2025-01-01&end=2025-03-01`: inclusive date filtering; decimal values returned as strings.
 - `GET /data-status`: serving version, data coverage and operational timestamps. A recent publication does not imply recent economic observations.
 
-We use FRED's API; no source organization endorses this study project. The API documentation displays the required FRED notice. See the [FRED API terms](https://fred.stlouisfed.org/docs/api/terms_of_use.html) and [service terms](https://fred.stlouisfed.org/legal/). Users of the connected application agree to be bound by the FRED API terms. This repository distributes code and invented fixtures, not downloaded FRED datasets or third-party documentation.
+We use FRED's API; no source organization endorses this study project. The API documentation displays the required FRED notice. See the [FRED API terms](https://fred.stlouisfed.org/docs/api/terms_of_use.html) and [service terms](https://fred.stlouisfed.org/legal/). Users of the connected application agree to be bound by the FRED API terms. Release v0.1.0 distributed project code and invented fixtures without downloaded FRED datasets. The Streamlit dashboard extension adds a sanitized historical presentation snapshot at `dashboard/data/published.json`: 72 monthly observations for CPIAUCSL, UNRATE and FEDFUNDS covering January 2024–December 2025. The dashboard snapshot was exported on December 12, 2026; this export date does not make the economic observations current. Producer attribution and source terms are documented in [Attribution](docs/attribution.md). Original FRED response bundles, real SQLite databases and third-party reference documentation remain excluded.
 
 ## Validation
 
