@@ -1,6 +1,15 @@
+# Unreleased — Streamlit dashboard
+
+- Added a Streamlit dashboard with three indicator cards, four charts, reference-month filters and snapshot details.
+- Included a sanitized historical FRED presentation snapshot: 72 observations for CPIAUCSL, UNRATE and FEDFUNDS, January 2024–December 2025. Producer attribution and source terms are in attribution.md.
+- Retained separate invented fixtures and optional local FastAPI mode; failed API loads do not fall back to invented data.
+- Focused dashboard validation: 9 tests passed. Local desktop/mobile rendering and real-data filtering were reviewed.
+- Dashboard dependencies use a separate environment. Streamlit hosting has not yet been deployed or verified; no hosted URL is claimed.
+- The existing v0.1.0 tag remains unchanged. Tableau and the independent ownership assessment remain pending.
+
 # v0.1.0 — Economic Indicators Explorer
 
-Initial code-only release of the tutor-assisted data engineering project.
+Initial code-only release of the data engineering project.
 
 ## Included
 
@@ -28,4 +37,4 @@ MIT applies to original project work and invented fixtures. External datasets, t
 
 Single-publisher local Linux/WSL runtime; user OAuth renewal; Free Edition fair-use quotas; at most 24 total serving months; no recurring schedule, public hosting or production availability/latency SLA. A historical Airflow JWT issue had an unconfirmed root cause; subsequent successful runs do not establish that cause or promise it cannot recur.
 
-Implementation is explicitly tutor-assisted. The final independent ownership assessment remains pending; this release does not claim certification or independent mastery.
+The final independent ownership assessment remains pending; this release does not claim certification or independent mastery.
