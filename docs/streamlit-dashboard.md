@@ -33,11 +33,13 @@ If the API is unavailable or the snapshot changes mid-load, the app reports the 
 
 ## Public hosting
 
+Live app: [https://economic-indicators-explorer-fco122026.streamlit.app/](https://economic-indicators-explorer-fco122026.streamlit.app/). Verified on December 12, 2026 in a fresh browser without signing in. The real historical snapshot, all three cards and four charts rendered; month filtering and Refresh data worked. Desktop and mobile layouts were inspected, with no dashboard exceptions or mobile horizontal overflow. This is an observed functional check, not an availability guarantee.
+
 Streamlit Community Cloud cannot reach the operator's localhost API. The hosted app reads a deliberately selected bundled presentation snapshot. dashboard/settings.json chooses demo.json or published.json. No FRED/Databricks credentials or runtime SQLite files are needed on the host.
 
 The demo can be published as an invented example. For a real historical presentation snapshot, first explicitly approve the data-distribution/terms decision and retain producer/FRED attribution. Then use tools/export_dashboard_snapshot.py --confirm-public-data while the real local API is running. The exporter copies only presentation fields, removes internal paths/capture references, preserves existing values and records dashboard export time. Raw responses, credentials and operational databases remain excluded. Publishing a new real snapshot is an explicit versioned data update, not an automatic consequence of a viewer refreshing a chart.
 
-Deploy GitHub Felipe-Curvelo/economic-indicators-explorer, branch main, entrypoint dashboard/app.py, Python 3.12. dashboard/requirements.txt sits beside the entrypoint. Link the verified app URL from README after deployment; never invent a successful URL in advance.
+Deploy GitHub Felipe-Curvelo/economic-indicators-explorer, branch main, entrypoint dashboard/app.py, Python 3.12. dashboard/requirements.txt sits beside the entrypoint. The verified app URL is linked from README. Future updates to main can redeploy the hosted app.
 
 ## Validation and limits
 

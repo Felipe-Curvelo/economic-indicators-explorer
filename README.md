@@ -6,6 +6,8 @@ Real cloud integration, quality-gated failure/recovery and bounded backfill were
 
 ## Streamlit dashboard
 
+**[Open the live dashboard](https://economic-indicators-explorer-fco122026.streamlit.app/)** — public access, no login required.
+
 Explore three indicators through metric cards, charts and reference-month filters. The default dashboard uses 72 real historical FRED observations covering January 2024–December 2025; it does not require a running local API. See the [dashboard guide](docs/streamlit-dashboard.md) for installation, data modes and hosting.
 
 From the repository root, after installing the separate dashboard environment:

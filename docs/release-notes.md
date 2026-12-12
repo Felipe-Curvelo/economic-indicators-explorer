@@ -1,11 +1,14 @@
-# Unreleased — Streamlit dashboard
+# v0.2.0 — Streamlit dashboard
 
 - Added a Streamlit dashboard with three indicator cards, four charts, reference-month filters and snapshot details.
 - Included a sanitized historical FRED presentation snapshot: 72 observations for CPIAUCSL, UNRATE and FEDFUNDS, January 2024–December 2025. Producer attribution and source terms are in attribution.md.
 - Retained separate invented fixtures and optional local FastAPI mode; failed API loads do not fall back to invented data.
 - Focused dashboard validation: 9 tests passed. Local desktop/mobile rendering and real-data filtering were reviewed.
-- Dashboard dependencies use a separate environment. Streamlit hosting has not yet been deployed or verified; no hosted URL is claimed.
+- Live Streamlit app: https://economic-indicators-explorer-fco122026.streamlit.app/
+- Hosted verification on December 12, 2026: public access without login, three cards/four charts, month filtering, Refresh data, attribution and snapshot details; desktop/mobile reviewed with no dashboard application exceptions or mobile horizontal overflow.
+- Dashboard dependencies use a separate environment. Public mode uses the bundled historical snapshot and needs no workstation API or source credentials.
 - The existing v0.1.0 tag remains unchanged. Tableau and the independent ownership assessment remain pending.
+- Historical coverage is January 2024–December 2025; no forecast, automatic source refresh or production availability guarantee is claimed.
 
 # v0.1.0 — Economic Indicators Explorer
 
