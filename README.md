@@ -1,8 +1,13 @@
-# Economic Indicators Explorer
+﻿# Economic Indicators Explorer
 
 A small economic-data product built with Databricks Free Edition, dbt, Airflow and FastAPI. Three native monthly FRED series flow through Bronze/Silver/Gold into a validated local SQLite snapshot. API requests read that snapshot without querying Databricks.
 
 Real cloud integration, quality-gated failure/recovery and bounded backfill were demonstrated. Repository release and final independent ownership assessment are separate milestones; no production availability claim is made.
+
+## Project links
+
+- [GitHub repository](https://github.com/Felipe-Curvelo/economic-indicators-explorer) — source and release documentation.
+- [Streamlit dashboard](https://economic-indicators-explorer-fco122026.streamlit.app/) — hosted dashboard; see the [dashboard guide](docs/streamlit-dashboard.md) for local setup and data modes.
 
 ## Streamlit dashboard
 
@@ -54,3 +59,4 @@ python -m pytest tests -q
 ```
 
 Offline tests supplement the previously demonstrated real Databricks/dbt/Airflow path. They do not prove credentials, current quotas or a newly provisioned cloud environment. No recurring schedule is enabled. Code licensing is determined by the root LICENSE file when included; it does not license external data, trademarks or dependencies.
+
